@@ -47,6 +47,13 @@ jobs:
           rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
           cp -R android-res/mipmap-* android/app/src/main/res/
 
+      - name: Make app full screen
+        working-directory: app
+        run: |
+          F=android/app/src/main/res/values/styles.xml
+          sed -i 's#<item name="windowNoTitle">true</item>#<item name="windowNoTitle">true</item>\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' $F
+          cat $F
+
       - name: Add microphone permissions
         working-directory: app
         run: |
